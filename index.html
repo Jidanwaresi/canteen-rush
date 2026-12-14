@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canteen Rush | Food Ordering</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+
+        <a href="#" class="brand">
+            <span class="brand-icon">CR</span>
+            <span>Canteen Rush</span>
+        </a>
+
+        <div class="header-right">
+            <span class="header-tagline">Fresh. Fast. Delicious.</span>
+
+            <button class="cart-button" id="cartBtn" type="button">
+                <span>My Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="page-container">
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+
+            <div class="hero-content">
+                <p class="eyebrow">YOUR CAMPUS FOOD CORNER</p>
+
+                <h1>
+                    What are you
+                    <span>craving today?</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover your favourite food and order
+                    something delicious.
+                </p>
+            </div>
+
+            <div class="hero-decoration">
+                <span>🍔</span>
+                <span>🍕</span>
+                <span>🥪</span>
+            </div>
+
+        </section>
+
+
+        <!-- Menu Section -->
+        <section class="menu-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">EXPLORE</p>
+                    <h2>Our Menu</h2>
+                </div>
+
+                <p class="menu-subtitle">Find something you love.</p>
+            </div>
+
+
+            <!-- Search -->
+            <div class="menu-controls">
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search your favourite food..."
+                    >
+                </div>
+
+
+                <!-- Category Filters -->
+                <div class="category-list">
+
+                    <button class="category-btn active"
+                        data-category="all" type="button">
+                        All Items
+                    </button>
+
+                    <button class="category-btn"
+                        data-category="burger" type="button">
+                        🍔 Burgers
+                    </button>
+
+                    <button class="category-btn"
+                        data-category="pizza" type="button">
+                        🍕 Pizza
+                    </button>
+
+                    <button class="category-btn"
+                        data-category="sandwich" type="button">
+                        🥪 Sandwiches
+                    </button>
+
+                    <button class="category-btn"
+                        data-category="drinks" type="button">
+                        🥤 Drinks
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Dynamic Food Cards -->
+            <div class="food-grid" id="foodGrid">
+
+                <div class="menu-placeholder">
+                    <span>🍽️</span>
+                    <p>Food items will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Cart Section -->
+        <aside class="cart-panel" id="cartPanel">
+
+            <div class="cart-heading">
+                <div>
+                    <p class="section-label">YOUR SELECTION</p>
+                    <h2>My Cart</h2>
+                </div>
+
+                <span class="cart-icon">🛒</span>
+            </div>
+
+
+            <!-- Cart Items -->
+            <div class="cart-items" id="cartItems">
+
+                <div class="cart-empty">
+                    <span>🛍️</span>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some delicious food to get started.</p>
+                </div>
+
+            </div>
+
+
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+
+                <div class="price-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+
+                <div class="price-row">
+                    <span>Delivery</span>
+                    <span>Free</span>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="price-row total-row">
+                    <span>Total</span>
+                    <strong id="cartTotal">₹0</strong>
+                </div>
+
+                <button class="checkout-button" id="checkoutBtn"
+                    type="button">
+                    Proceed to Checkout
+                    <span>→</span>
+                </button>
+
+                <p class="cart-note">
+                    Your delicious order is just one step away.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <p>© 2026 Canteen Rush. Made for food lovers.</p>
+    </footer>
+
+</body>
+
+</html>
