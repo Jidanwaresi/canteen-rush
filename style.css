@@ -305,35 +305,40 @@ body {
 
 .food-card__image {
     width: 100%;
-    height: 175px;
-    object-fit: cover;
+    /* height:clamp(150px,20vw,220px);
+    object-fit: fill;
+    object-position: center;
+    display: block;
+    border-radius: 10px; */
+    height: auto;
+    display: block;
     border-radius: 10px;
 }
 
-.food-card__content {
+.food-card_content {
     padding: 13px 3px 3px;
 }
 
-.food-card__name {
+.food-card_name {
     font-size: 17px;
     color: #26372d;
 }
 
-.food-card__description {
+.food-card_description {
     margin-top: 7px;
     color: #849087;
     font-size: 12px;
     line-height: 1.5;
 }
 
-.food-card__bottom {
+.food-card_bottom {
     margin-top: 15px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.food-card__price {
+.food-card_price {
     color: #167a4c;
     font-size: 17px;
     font-weight: 700;

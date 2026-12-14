@@ -11,7 +11,7 @@ const foodArr =[
         id:2,
         name:"Pizza",
         category: "pizza",
-        price: 180,
+        price: 199,
         image: "./assets/images/pizza.jpeg",
         description: "Loaded Cheese Pizza"
     },
@@ -19,7 +19,7 @@ const foodArr =[
         id:3,
         name:"Sandwich",
         category:"sandwich",
-        price:90,
+        price:99,
         image: "./assets/images/sandwich.jpeg",
         description:"Grilled Cheese Sandwitch"
     },
@@ -27,7 +27,7 @@ const foodArr =[
         id:4,
         name:"Cold Coffee",
         category:"drinks",
-        price:110,
+        price:120,
         image: "./assets/images/coldCoffe.jpeg",
         description:"Chilled Creamy Cold Coffe"
     },
@@ -35,8 +35,50 @@ const foodArr =[
         id:5,
         name:"Lemon Mint",
         category:"drinks",
-        price:70,
+        price:50,
         image: "./assets/images/drink.jpeg",
         description:"Fresh Lemon Mint Cooler"
     }
-]
+];
+
+const foodGrid = document.querySelector("#foodGrid");
+
+foodArr.forEach((item)=>{
+    let foodCard = document.createElement("div");
+    foodCard.classList.add("food-card");
+
+    let foodImage= document.createElement("img");
+    foodImage.src=item.image;
+    foodImage.classList.add("food-card__image");
+
+    foodCard.append(foodImage);
+    // foodGrid.append(foodCard);
+
+    let foodContain = document.createElement("div");
+    foodContain.classList.add("food-card_content");
+    foodCard.append(foodContain);
+
+    let foodName = document.createElement("h3");
+    foodName.textContent=item.name;
+    foodContain.append(foodName);
+
+    let foodDescription = document.createElement("p");
+    foodDescription.textContent=item.description;
+    foodDescription.classList.add("food-card_description"); // add style with adding class name
+    foodContain.append(foodDescription);
+
+    let foodPrice = document.createElement("span");
+    foodPrice.textContent="₹ "+ item.price;
+    foodPrice.classList.add("food-card_price");
+    
+    let foodBottom = document.createElement("div");
+    foodBottom.classList.add("food-card_bottom");
+    foodContain.append(foodBottom);
+    foodBottom.append(foodPrice);
+
+
+    foodGrid.append(foodCard);
+    
+});
+
+
