@@ -3,7 +3,7 @@ const foodArr =[
         id:1,
         name:"Burger",
         category:"burger",
-        price:120,
+        price:149,
         image:"./assets/images/burger.jpeg",
         description:"Cheese Burger"
     },
@@ -78,7 +78,39 @@ foodArr.forEach((item)=>{
 
 
     foodGrid.append(foodCard);
+
+    const addCartBtn = document.createElement("button");
+    addCartBtn.textContent="Add to Cart";
+    addCartBtn.classList.add("add-cart-btn");
+    foodBottom.append(addCartBtn);
+
+    addCartBtn.addEventListener("click", ()=>{
+        cartArr.unshift(item);
+        let cartItem = document.createElement("div");
+        cartItem.classList.add("cart-item");
+
+        //Remove the empty cart message when the first item is added
+        let emptyMessage = cartItemsContainer.querySelector(".cart-empty");
+        if(emptyMessage){
+            emptyMessage.remove();
+        }
+
+        cartItemsContainer.append(cartItem);
+
+        let cartItemName = document.createElement("h4");
+        cartItemName.textContent=item.name;
+        cartItem.append(cartItemName)
+
+        let cartItemPrice =document.createElement("span");
+        cartItemPrice.textContent="₹ "+ item.price;
+        cartItem.append(cartItemPrice)
+    })
     
 });
+
+const cartArr=[];
+const cartItemsContainer = document.querySelector("#cartItems");
+
+
 
 

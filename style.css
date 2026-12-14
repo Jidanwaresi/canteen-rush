@@ -390,9 +390,14 @@ body {
 ========================= */
 
 .cart-items {
-    margin-top: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
-
+.cart-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 .cart-empty {
     min-height: 125px;
     display: flex;
