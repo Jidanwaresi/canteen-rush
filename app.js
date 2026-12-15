@@ -86,6 +86,12 @@ foodArr.forEach((item)=>{
 
     addCartBtn.addEventListener("click", ()=>{
         cartArr.unshift(item);
+
+        const subTotal = cartArr.reduce((total,item)=>{
+            return total+item.price;
+        },0); // Calculate the updated cart subtotal after adding a new item
+        subtotalElement.textContent=`${subTotal}`;
+
         let cartItem = document.createElement("div");
         cartItem.classList.add("cart-item");
 
@@ -110,6 +116,8 @@ foodArr.forEach((item)=>{
 
 const cartArr=[];
 const cartItemsContainer = document.querySelector("#cartItems");
+
+const subtotalElement = document.querySelector("#subtotal"); 
 
 
 
