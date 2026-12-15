@@ -89,8 +89,11 @@ foodArr.forEach((item)=>{
 
         const subTotal = cartArr.reduce((total,item)=>{
             return total+item.price;
-        },0); // Calculate the updated cart subtotal after adding a new item
+        },0); // Calculate the updated cart subtotal after adding a new item.
         subtotalElement.textContent=`${subTotal}`;
+
+        //Update the cart badge with the total number of items.
+        cartCountElement.textContent = cartArr.length;
 
         let cartItem = document.createElement("div");
         cartItem.classList.add("cart-item");
@@ -118,6 +121,7 @@ const cartArr=[];
 const cartItemsContainer = document.querySelector("#cartItems");
 
 const subtotalElement = document.querySelector("#subtotal"); 
+const cartCountElement = document.querySelector("#cartCount");
 
 
 
