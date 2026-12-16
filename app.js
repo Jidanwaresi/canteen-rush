@@ -85,34 +85,103 @@ foodArr.forEach((item)=>{
     foodBottom.append(addCartBtn);
 
     addCartBtn.addEventListener("click", ()=>{
-        cartArr.unshift(item);
+        // cartArr.unshift(item);
+        let existingCartItem =cartArr.find((existingItem)=>{
+            return existingItem.id===item.id
+        })
+
+        
+        if(existingCartItem){
+            existingCartItem.quantity++;
+            let cartItemElement = cartItemsContainer.querySelector(`[data-id="${item.id}"]`);
+            let quantityELenment = cartItemElement.querySelector(".cart-item-quantity");
+            quantityELenment.textContent=existingCartItem.quantity;
+            let cartItemPriceElement = cartItemElement.querySelector(".cart-item-price");
+            cartItemPriceElement.textContent=`₹${existingCartItem.price*existingCartItem.quantity}`;
+
+        }else{
+            let newCartItem={...item,quantity:1};
+            cartArr.push(newCartItem);
+            
+            let cartItem = document.createElement("div");
+            cartItem.classList.add("cart-item");
+            cartItem.dataset.id=item.id;
+            
+            //Remove the empty cart message when the first item is added
+            let emptyMessage = cartItemsContainer.querySelector(".cart-empty");
+            if(emptyMessage){
+                emptyMessage.remove();
+            }
+            cartItemsContainer.append(cartItem);
+            
+            let cartItemName = document.createElement("h4");
+            cartItemName.textContent=item.name;
+            cartItem.append(cartItemName);
+
+            let quantityControlContainer = document.createElement("div");
+            cartItem.append(quantityControlContainer);
+
+            let decreaseQuantityBtn = document.createElement("button");
+            decreaseQuantityBtn.textContent="-";
+            quantityControlContainer.append(decreaseQuantityBtn); //"decrease"
+            decreaseQuantityBtn.addEventListener('click', ()=>{
+
+                if(newCartItem.quantity>1){
+                    newCartItem.quantity--;
+                    cartItemQuantity.textContent=newCartItem.quantity;
+                    cartItemPrice.textContent=`₹${newCartItem.price*newCartItem.quantity}`;
+                }else{
+                    let cartItemIndex=cartArr.indexOf(newCartItem);
+                    cartArr.splice(cartItemIndex,1);
+                    cartItem.remove();
+                }
+
+                const updatedSubTotal = cartArr.reduce((total, item)=>{
+                    return total+item.price*item.quantity;
+                },0);
+
+                subtotalElement.textContent= `₹${updatedSubTotal}`;
+
+            });
+
+            let cartItemQuantity = document.createElement("span");
+            cartItemQuantity.textContent=newCartItem.quantity;
+            cartItemQuantity.classList.add("cart-item-quantity");
+
+            quantityControlContainer.append(cartItemQuantity);
+
+            let increaseQuantityBtn= document.createElement("button");
+            increaseQuantityBtn.textContent="+";
+            quantityControlContainer.append(increaseQuantityBtn); //increase
+            
+            increaseQuantityBtn.addEventListener("click",()=>{
+                newCartItem.quantity++;
+                cartItemQuantity.textContent=newCartItem.quantity;
+                cartItemPrice.textContent=`₹${newCartItem.price*newCartItem.quantity}`;
+                
+                const updatedSubTotal = cartArr.reduce((total, item)=>{
+                    return total+item.price*item.quantity;
+                },0);
+                subtotalElement.textContent= `₹${updatedSubTotal}`;
+
+            })
+
+
+            
+            let cartItemPrice =document.createElement("span");
+            cartItemPrice.classList.add("cart-item-price");
+            cartItemPrice.textContent=`₹${newCartItem.price*newCartItem.quantity}`;
+            cartItem.append(cartItemPrice)
+        }
 
         const subTotal = cartArr.reduce((total,item)=>{
-            return total+item.price;
+            return total+item.price*item.quantity;
         },0); // Calculate the updated cart subtotal after adding a new item.
-        subtotalElement.textContent=`${subTotal}`;
+        subtotalElement.textContent=`₹ ${subTotal}`;
 
         //Update the cart badge with the total number of items.
         cartCountElement.textContent = cartArr.length;
 
-        let cartItem = document.createElement("div");
-        cartItem.classList.add("cart-item");
-
-        //Remove the empty cart message when the first item is added
-        let emptyMessage = cartItemsContainer.querySelector(".cart-empty");
-        if(emptyMessage){
-            emptyMessage.remove();
-        }
-
-        cartItemsContainer.append(cartItem);
-
-        let cartItemName = document.createElement("h4");
-        cartItemName.textContent=item.name;
-        cartItem.append(cartItemName)
-
-        let cartItemPrice =document.createElement("span");
-        cartItemPrice.textContent="₹ "+ item.price;
-        cartItem.append(cartItemPrice)
     })
     
 });
