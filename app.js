@@ -109,7 +109,6 @@ foodArr.forEach((item)=>{
             cartItem.dataset.id=item.id;
             
             //Remove the empty cart message when the first item is added
-            // let emptyMessage = cartItemsContainer.querySelector(".cart-empty");
             if(emptyMessage){
                 emptyMessage.remove();
             }
@@ -186,7 +185,7 @@ foodArr.forEach((item)=>{
             return total+item.price*item.quantity;
         },0); // Calculate the updated cart subtotal after adding a new item.
         subtotalElement.textContent=`₹ ${subTotal}`;
-        cartTotalElement.textContent=subTotal;
+        cartTotalElement.textContent=`₹ ${subTotal}`;
 
         //Update the cart badge with the total number of items.
         cartCountElement.textContent = cartArr.length;
