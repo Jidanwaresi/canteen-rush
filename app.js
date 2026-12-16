@@ -135,6 +135,7 @@ foodArr.forEach((item)=>{
                     let cartItemIndex=cartArr.indexOf(newCartItem);
                     cartArr.splice(cartItemIndex,1);
                     cartItem.remove();
+                    cartCountElement.textContent=cartArr.length;
                     if(cartArr.length===0){
                         cartItemsContainer.append(emptyMessage);
                     }
