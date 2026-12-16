@@ -42,6 +42,7 @@ const foodArr =[
 ];
 
 const foodGrid = document.querySelector("#foodGrid");
+const emptyMessage=document.querySelector(".cart-empty");
 
 foodArr.forEach((item)=>{
     let foodCard = document.createElement("div");
@@ -87,7 +88,7 @@ foodArr.forEach((item)=>{
     addCartBtn.addEventListener("click", ()=>{
         // cartArr.unshift(item);
         let existingCartItem =cartArr.find((existingItem)=>{
-            return existingItem.id===item.id
+            return existingItem.id===item.id;
         })
 
         
@@ -108,7 +109,7 @@ foodArr.forEach((item)=>{
             cartItem.dataset.id=item.id;
             
             //Remove the empty cart message when the first item is added
-            let emptyMessage = cartItemsContainer.querySelector(".cart-empty");
+            // let emptyMessage = cartItemsContainer.querySelector(".cart-empty");
             if(emptyMessage){
                 emptyMessage.remove();
             }
@@ -134,6 +135,9 @@ foodArr.forEach((item)=>{
                     let cartItemIndex=cartArr.indexOf(newCartItem);
                     cartArr.splice(cartItemIndex,1);
                     cartItem.remove();
+                    if(cartArr.length===0){
+                        cartItemsContainer.append(emptyMessage);
+                    }
                 }
 
                 const updatedSubTotal = cartArr.reduce((total, item)=>{
@@ -141,6 +145,8 @@ foodArr.forEach((item)=>{
                 },0);
 
                 subtotalElement.textContent= `₹${updatedSubTotal}`;
+                cartTotalElement.textContent=`₹${updatedSubTotal}`;
+            
 
             });
 
@@ -153,7 +159,7 @@ foodArr.forEach((item)=>{
             let increaseQuantityBtn= document.createElement("button");
             increaseQuantityBtn.textContent="+";
             quantityControlContainer.append(increaseQuantityBtn); //increase
-            
+
             increaseQuantityBtn.addEventListener("click",()=>{
                 newCartItem.quantity++;
                 cartItemQuantity.textContent=newCartItem.quantity;
@@ -163,6 +169,7 @@ foodArr.forEach((item)=>{
                     return total+item.price*item.quantity;
                 },0);
                 subtotalElement.textContent= `₹${updatedSubTotal}`;
+                cartTotalElement.textContent=`₹${updatedSubTotal}`
 
             })
 
@@ -178,6 +185,7 @@ foodArr.forEach((item)=>{
             return total+item.price*item.quantity;
         },0); // Calculate the updated cart subtotal after adding a new item.
         subtotalElement.textContent=`₹ ${subTotal}`;
+        cartTotalElement.textContent=subTotal;
 
         //Update the cart badge with the total number of items.
         cartCountElement.textContent = cartArr.length;
@@ -191,6 +199,7 @@ const cartItemsContainer = document.querySelector("#cartItems");
 
 const subtotalElement = document.querySelector("#subtotal"); 
 const cartCountElement = document.querySelector("#cartCount");
+const cartTotalElement = document.querySelector("#cartTotal");
 
 
 
