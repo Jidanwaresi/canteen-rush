@@ -1,55 +1,67 @@
-const foodArr =[
-    {
-        id:1,
-        name:"Burger",
-        category:"burger",
-        price:149,
-        image:"./assets/images/burger.jpeg",
-        description:"Cheese Burger"
-    },
-    {
-        id:2,
-        name:"Pizza",
-        category: "pizza",
-        price: 199,
-        image: "./assets/images/pizza.jpeg",
-        description: "Loaded Cheese Pizza"
-    },
-    {
-        id:3,
-        name:"Sandwich",
-        category:"sandwich",
-        price:99,
-        image: "./assets/images/sandwich.jpeg",
-        description:"Grilled Cheese Sandwitch"
-    },
-    {
-        id:4,
-        name:"Cold Coffee",
-        category:"drinks",
-        price:120,
-        image: "./assets/images/coldCoffe.jpeg",
-        description:"Chilled Creamy Cold Coffe"
-    },
-    {
-        id:5,
-        name:"Lemon Mint",
-        category:"drinks",
-        price:50,
-        image: "./assets/images/drink.jpeg",
-        description:"Fresh Lemon Mint Cooler"
-    }
+const foodArr = [
+  {
+    id: 1,
+    name: "Burger",
+    category: "burger",
+    price: 149,
+    image: "./assets/images/burger.jpeg",
+    description: "Cheese Burger",
+  },
+  {
+    id: 2,
+    name: "Pizza",
+    category: "pizza",
+    price: 199,
+    image: "./assets/images/pizza.jpeg",
+    description: "Loaded Cheese Pizza",
+  },
+  {
+    id: 3,
+    name: "Sandwich",
+    category: "sandwich",
+    price: 99,
+    image: "./assets/images/sandwich.jpeg",
+    description: "Grilled Cheese Sandwitch",
+  },
+  {
+    id: 4,
+    name: "Cold Coffee",
+    category: "drinks",
+    price: 120,
+    image: "./assets/images/coldCoffe.jpeg",
+    description: "Chilled Creamy Cold Coffe",
+  },
+  {
+    id: 5,
+    name: "Lemon Mint",
+    category: "drinks",
+    price: 50,
+    image: "./assets/images/drink.jpeg",
+    description: "Fresh Lemon Mint Cooler",
+  },
 ];
 
 const foodGrid = document.querySelector("#foodGrid");
-const emptyMessage=document.querySelector(".cart-empty");
+const searchInput = document.querySelector("#searchInput"); // select search input to capture user's search query //task 2.1
+const emptyMessage = document.querySelector(".cart-empty");
 
-foodArr.forEach((item)=>{
+const cartArr = [];
+const cartItemsContainer = document.querySelector("#cartItems");
+
+const subtotalElement = document.querySelector("#subtotal");
+const cartCountElement = document.querySelector("#cartCount");
+const cartTotalElement = document.querySelector("#cartTotal");
+
+
+
+const renderFoodCards = function (food) {
+    foodGrid.innerHTML="";
+    food.forEach((item) => {
     let foodCard = document.createElement("div");
     foodCard.classList.add("food-card");
 
-    let foodImage= document.createElement("img");
-    foodImage.src=item.image;
+    let foodImage = document.createElement("img");
+    foodImage.src = item.image;
     foodImage.classList.add("food-card__image");
 
     foodCard.append(foodImage);
@@ -60,147 +72,145 @@ foodArr.forEach((item)=>{
     foodCard.append(foodContain);
 
     let foodName = document.createElement("h3");
-    foodName.textContent=item.name;
+    foodName.textContent = item.name;
     foodContain.append(foodName);
 
     let foodDescription = document.createElement("p");
-    foodDescription.textContent=item.description;
+    foodDescription.textContent = item.description;
     foodDescription.classList.add("food-card_description"); // add style with adding class name
     foodContain.append(foodDescription);
 
     let foodPrice = document.createElement("span");
-    foodPrice.textContent="₹ "+ item.price;
+    foodPrice.textContent = "₹ " + item.price;
     foodPrice.classList.add("food-card_price");
-    
+
     let foodBottom = document.createElement("div");
     foodBottom.classList.add("food-card_bottom");
     foodContain.append(foodBottom);
     foodBottom.append(foodPrice);
 
-
     foodGrid.append(foodCard);
 
     const addCartBtn = document.createElement("button");
-    addCartBtn.textContent="Add to Cart";
+    addCartBtn.textContent = "Add to Cart";
     addCartBtn.classList.add("add-cart-btn");
     foodBottom.append(addCartBtn);
 
-    addCartBtn.addEventListener("click", ()=>{
-        // cartArr.unshift(item);
-        let existingCartItem =cartArr.find((existingItem)=>{
-            return existingItem.id===item.id;
-        })
+    addCartBtn.addEventListener("click", () => {
+      // cartArr.unshift(item);
+      let existingCartItem = cartArr.find((existingItem) => {
+        return existingItem.id === item.id;
+      });
 
-        
-        if(existingCartItem){
-            existingCartItem.quantity++;
-            let cartItemElement = cartItemsContainer.querySelector(`[data-id="${item.id}"]`);
-            let quantityELenment = cartItemElement.querySelector(".cart-item-quantity");
-            quantityELenment.textContent=existingCartItem.quantity;
-            let cartItemPriceElement = cartItemElement.querySelector(".cart-item-price");
-            cartItemPriceElement.textContent=`₹${existingCartItem.price*existingCartItem.quantity}`;
+      if (existingCartItem) {
+        existingCartItem.quantity++;
+        let cartItemElement = cartItemsContainer.querySelector(
+          `[data-id="${item.id}"]`,
+        );
+        let quantityELenment = cartItemElement.querySelector(
+          ".cart-item-quantity",
+        );
+        quantityELenment.textContent = existingCartItem.quantity;
+        let cartItemPriceElement =
+          cartItemElement.querySelector(".cart-item-price");
+        cartItemPriceElement.textContent = `₹${existingCartItem.price * existingCartItem.quantity}`;
+      } else {
+        let newCartItem = { ...item, quantity: 1 };
+        cartArr.push(newCartItem);
 
-        }else{
-            let newCartItem={...item,quantity:1};
-            cartArr.push(newCartItem);
-            
-            let cartItem = document.createElement("div");
-            cartItem.classList.add("cart-item");
-            cartItem.dataset.id=item.id;
-            
-            //Remove the empty cart message when the first item is added
-            if(emptyMessage){
-                emptyMessage.remove();
-            }
-            cartItemsContainer.append(cartItem);
-            
-            let cartItemName = document.createElement("h4");
-            cartItemName.textContent=item.name;
-            cartItem.append(cartItemName);
+        let cartItem = document.createElement("div");
+        cartItem.classList.add("cart-item");
+        cartItem.dataset.id = item.id;
 
-            let quantityControlContainer = document.createElement("div");
-            cartItem.append(quantityControlContainer);
-
-            let decreaseQuantityBtn = document.createElement("button");
-            decreaseQuantityBtn.textContent="-";
-            quantityControlContainer.append(decreaseQuantityBtn); //"decrease"
-            decreaseQuantityBtn.addEventListener('click', ()=>{
-
-                if(newCartItem.quantity>1){
-                    newCartItem.quantity--;
-                    cartItemQuantity.textContent=newCartItem.quantity;
-                    cartItemPrice.textContent=`₹${newCartItem.price*newCartItem.quantity}`;
-                }else{
-                    let cartItemIndex=cartArr.indexOf(newCartItem);
-                    cartArr.splice(cartItemIndex,1);
-                    cartItem.remove();
-                    cartCountElement.textContent=cartArr.length;
-                    if(cartArr.length===0){
-                        cartItemsContainer.append(emptyMessage);
-                    }
-                }
-
-                const updatedSubTotal = cartArr.reduce((total, item)=>{
-                    return total+item.price*item.quantity;
-                },0);
-
-                subtotalElement.textContent= `₹${updatedSubTotal}`;
-                cartTotalElement.textContent=`₹${updatedSubTotal}`;
-            
-
-            });
-
-            let cartItemQuantity = document.createElement("span");
-            cartItemQuantity.textContent=newCartItem.quantity;
-            cartItemQuantity.classList.add("cart-item-quantity");
-
-            quantityControlContainer.append(cartItemQuantity);
-
-            let increaseQuantityBtn= document.createElement("button");
-            increaseQuantityBtn.textContent="+";
-            quantityControlContainer.append(increaseQuantityBtn); //increase
-
-            increaseQuantityBtn.addEventListener("click",()=>{
-                newCartItem.quantity++;
-                cartItemQuantity.textContent=newCartItem.quantity;
-                cartItemPrice.textContent=`₹${newCartItem.price*newCartItem.quantity}`;
-                
-                const updatedSubTotal = cartArr.reduce((total, item)=>{
-                    return total+item.price*item.quantity;
-                },0);
-                subtotalElement.textContent= `₹${updatedSubTotal}`;
-                cartTotalElement.textContent=`₹${updatedSubTotal}`
-
-            })
-
-
-            
-            let cartItemPrice =document.createElement("span");
-            cartItemPrice.classList.add("cart-item-price");
-            cartItemPrice.textContent=`₹${newCartItem.price*newCartItem.quantity}`;
-            cartItem.append(cartItemPrice)
+        //Remove the empty cart message when the first item is added
+        if (emptyMessage) {
+          emptyMessage.remove();
         }
+        cartItemsContainer.append(cartItem);
 
-        const subTotal = cartArr.reduce((total,item)=>{
-            return total+item.price*item.quantity;
-        },0); // Calculate the updated cart subtotal after adding a new item.
-        subtotalElement.textContent=`₹ ${subTotal}`;
-        cartTotalElement.textContent=`₹ ${subTotal}`;
+        let cartItemName = document.createElement("h4");
+        cartItemName.textContent = item.name;
+        cartItem.append(cartItemName);
 
-        //Update the cart badge with the total number of items.
-        cartCountElement.textContent = cartArr.length;
+        let quantityControlContainer = document.createElement("div");
+        cartItem.append(quantityControlContainer);
 
+        let decreaseQuantityBtn = document.createElement("button");
+        decreaseQuantityBtn.textContent = "-";
+        quantityControlContainer.append(decreaseQuantityBtn); //"decrease"
+        decreaseQuantityBtn.addEventListener("click", () => {
+          if (newCartItem.quantity > 1) {
+            newCartItem.quantity--;
+            cartItemQuantity.textContent = newCartItem.quantity;
+            cartItemPrice.textContent = `₹${newCartItem.price * newCartItem.quantity}`;
+          } else {
+            let cartItemIndex = cartArr.indexOf(newCartItem);
+            cartArr.splice(cartItemIndex, 1);
+            cartItem.remove();
+            cartCountElement.textContent = cartArr.length;
+            if (cartArr.length === 0) {
+              cartItemsContainer.append(emptyMessage);
+            }
+          }
+
+          const updatedSubTotal = cartArr.reduce((total, item) => {
+            return total + item.price * item.quantity;
+          }, 0);
+
+          subtotalElement.textContent = `₹${updatedSubTotal}`;
+          cartTotalElement.textContent = `₹${updatedSubTotal}`;
+        });
+
+        let cartItemQuantity = document.createElement("span");
+        cartItemQuantity.textContent = newCartItem.quantity;
+        cartItemQuantity.classList.add("cart-item-quantity");
+
+        quantityControlContainer.append(cartItemQuantity);
+
+        let increaseQuantityBtn = document.createElement("button");
+        increaseQuantityBtn.textContent = "+";
+        quantityControlContainer.append(increaseQuantityBtn); //increase
+
+        increaseQuantityBtn.addEventListener("click", () => {
+          newCartItem.quantity++;
+          cartItemQuantity.textContent = newCartItem.quantity;
+          cartItemPrice.textContent = `₹${newCartItem.price * newCartItem.quantity}`;
+
+          const updatedSubTotal = cartArr.reduce((total, item) => {
+            return total + item.price * item.quantity;
+          }, 0);
+          subtotalElement.textContent = `₹${updatedSubTotal}`;
+          cartTotalElement.textContent = `₹${updatedSubTotal}`;
+        });
+
+        let cartItemPrice = document.createElement("span");
+        cartItemPrice.classList.add("cart-item-price");
+        cartItemPrice.textContent = `₹${newCartItem.price * newCartItem.quantity}`;
+        cartItem.append(cartItemPrice);
+      }
+
+      const subTotal = cartArr.reduce((total, item) => {
+        return total + item.price * item.quantity;
+      }, 0); // Calculate the updated cart subtotal after adding a new item.
+      subtotalElement.textContent = `₹ ${subTotal}`;
+      cartTotalElement.textContent = `₹ ${subTotal}`;
+
+      //Update the cart badge with the total number of items.
+      cartCountElement.textContent = cartArr.length;
+    });
+  });
+};
+renderFoodCards(foodArr);
+
+//Listen for changes in serach input, task 2.2
+searchInput.addEventListener("input", ()=>{
+    let searchTerm; //Get the user's search query
+    searchTerm=searchInput.value;
+    searchTerm=searchTerm.trim();
+    let filteredFoods = foodArr.filter((food)=>{
+        return (food.name.toLowerCase().includes(searchTerm.toLowerCase()))
     })
+
+    renderFoodCards(filteredFoods);
     
-});
-
-const cartArr=[];
-const cartItemsContainer = document.querySelector("#cartItems");
-
-const subtotalElement = document.querySelector("#subtotal"); 
-const cartCountElement = document.querySelector("#cartCount");
-const cartTotalElement = document.querySelector("#cartTotal");
-
-
-
-
+})
