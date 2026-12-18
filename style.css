@@ -231,7 +231,7 @@ body {
 /* =========================
    CATEGORY BUTTONS
 ========================= */
-
+/* 
 .category-list {
   margin-top: 20px;
   display: flex;
@@ -256,7 +256,66 @@ body {
   border-color: #167a4c;
   background: #167a4c;
   color: #ffffff;
+} */
+
+/* =========================
+   CATEGORY BUTTONS
+   Modern Emerald UI
+========================= */
+
+.category-list {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
+
+.category-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 44px;
+  padding: 11px 19px;
+
+  border: 1px solid #e6ede8;
+  border-radius: 14px;
+
+  background: #ffffff;
+  color: #526259;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  box-shadow: 0 2px 6px rgba(25, 70, 45, 0.04);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Selected Category */
+.category-btn.active {
+  background: linear-gradient(135deg, #198653, #116b43);
+  border-color: #167a4c;
+  color: #ffffff;
+
+  box-shadow:
+    0 4px 10px rgba(22, 122, 76, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
 
 /* =========================
    FOOD GRID
@@ -636,6 +695,29 @@ body {
    RESPONSIVE DESIGN
 ========================= */
 
+@media (hover: hover) and (pointer: fine) {
+  .category-btn:not(.active):hover {
+    background: #f0f7f2;
+    border-color: #b9d7c5;
+    color: #167a4c;
+
+    box-shadow: 0 4px 10px rgba(22, 122, 76, 0.08);
+    transform: translateY(-2px);
+  }
+}
+
+/* Touch Interaction */
+.category-btn:active {
+  transform: scale(0.96);
+}
+
+/* Keyboard Accessibility */
+.category-btn:focus-visible {
+  outline: 3px solid rgba(22, 122, 76, 0.25);
+  outline-offset: 3px;
+}
+
+
 @media (max-width: 900px) {
   .page-container {
     width: 90%;
@@ -708,5 +790,22 @@ body {
     width: 36px;
     height: 36px;
     flex-shrink: 0;
+  }
+  .category-list {
+    gap: 9px;
+  }
+
+  .category-btn {
+    min-height: 42px;
+    padding: 10px 15px;
+    font-size: 13px;
+    border-radius: 12px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .category-btn {
+    transition: none;
   }
 }

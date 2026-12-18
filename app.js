@@ -51,6 +51,7 @@ const cartItemsContainer = document.querySelector("#cartItems");
 const subtotalElement = document.querySelector("#subtotal");
 const cartCountElement = document.querySelector("#cartCount");
 const cartTotalElement = document.querySelector("#cartTotal");
+const categoryButtons = document.querySelectorAll(".category-btn"); //select all category buttons to capture user;s
 
 
 
@@ -213,4 +214,19 @@ searchInput.addEventListener("input", ()=>{
 
     renderFoodCards(filteredFoods);
     
+})
+
+categoryButtons.forEach((btn)=>{
+    btn.addEventListener("click", ()=>{
+        let selectedCategory= btn.dataset.category;
+        if(selectedCategory==="all"){
+            renderFoodCards(foodArr);
+        }else{
+            let filteredFoods= foodArr.filter((food)=>{
+                return food.category===selectedCategory
+            });
+            renderFoodCards(filteredFoods);
+        }
+        
+    })
 })
