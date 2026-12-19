@@ -809,3 +809,34 @@ body {
     transition: none;
   }
 }
+
+/* Empty search or category result state */
+.empty-state {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 48px 20px;
+    margin: 12px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    line-height: 1.6;
+
+    color: #475569;
+    background: linear-gradient(
+        135deg,
+        #f0fdf4,
+        #f8fafc
+    );
+
+    border: 1px solid #d1fae5;
+    border-radius: 18px;
+
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.05);
+    transition: all 0.3s ease;
+}

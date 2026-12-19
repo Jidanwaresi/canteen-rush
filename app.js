@@ -61,6 +61,16 @@ let selectedCategory="all";
 // Renders food cards dynamically from the original or filtered food array.
 const renderFoodCards = function (food) {
     foodGrid.innerHTML="";
+    
+    // Handles empty search or category result
+    if(food.length===0){
+      let emptyState = document.createElement("p");
+      emptyState.textContent="No food found 🙁 ";
+      emptyState.classList.add("empty-state");
+      foodGrid.append(emptyState);
+      return;
+    }
+
     food.forEach((item) => {
     let foodCard = document.createElement("div");
     foodCard.classList.add("food-card");
@@ -250,5 +260,5 @@ categoryButtons.forEach((btn)=>{
       // Add the active class to the clicked button
         btn.classList.add("active");  
     });
-    
+
 })
