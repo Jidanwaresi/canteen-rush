@@ -222,17 +222,33 @@ const filterAndRenderFoods = function (food){
 
 //Listen for changes in serach input, task 2.2
 searchInput.addEventListener("input", ()=>{
+
+  //Get the user's search text and normalize it
     searchTerm=searchInput.value;
     searchTerm=searchTerm.trim().toLowerCase();
-
+    
+    //Apply both search and category filters
     filterAndRenderFoods(foodArr);
     
 })
 
+//Add a click event listner to every category button
 categoryButtons.forEach((btn)=>{
     btn.addEventListener("click", ()=>{
-        selectedCategory= btn.dataset.category;
-        filterAndRenderFoods(foodArr);
-        
-    })
+
+      /*Remove the active class from all catagory
+      so that only one button appears selected at a time*/
+      categoryButtons.forEach((button)=>{
+        button.classList.remove("active");
+      })
+
+      //Store the category of the clicked button
+      selectedCategory= btn.dataset.category;
+
+      // Refresh food cards using the selected category and search term
+      filterAndRenderFoods(foodArr);
+      // Add the active class to the clicked button
+        btn.classList.add("active");  
+    });
+    
 })
