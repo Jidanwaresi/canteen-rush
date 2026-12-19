@@ -53,8 +53,12 @@ const cartCountElement = document.querySelector("#cartCount");
 const cartTotalElement = document.querySelector("#cartTotal");
 const categoryButtons = document.querySelectorAll(".category-btn"); //select all category buttons to capture user;s
 
+// Shared filter states for search and category selection
+let searchTerm = "";
+let selectedCategory="all"; 
 
 
+// Renders food cards dynamically from the original or filtered food array.
 const renderFoodCards = function (food) {
     foodGrid.innerHTML="";
     food.forEach((item) => {
@@ -203,30 +207,32 @@ const renderFoodCards = function (food) {
 };
 renderFoodCards(foodArr);
 
+//Filters food items by search term and selected category, then renders the result
+const filterAndRenderFoods = function (food){
+
+  let filteredFoods= food.filter((item)=>{
+    return ((selectedCategory==="all") || (item.category === selectedCategory)) && ((item.name.toLowerCase().includes(searchTerm)));
+
+  })
+
+  renderFoodCards(filteredFoods);
+
+
+}
+
 //Listen for changes in serach input, task 2.2
 searchInput.addEventListener("input", ()=>{
-    let searchTerm; //Get the user's search query
     searchTerm=searchInput.value;
-    searchTerm=searchTerm.trim();
-    let filteredFoods = foodArr.filter((food)=>{
-        return (food.name.toLowerCase().includes(searchTerm.toLowerCase()))
-    })
+    searchTerm=searchTerm.trim().toLowerCase();
 
-    renderFoodCards(filteredFoods);
+    filterAndRenderFoods(foodArr);
     
 })
 
 categoryButtons.forEach((btn)=>{
     btn.addEventListener("click", ()=>{
-        let selectedCategory= btn.dataset.category;
-        if(selectedCategory==="all"){
-            renderFoodCards(foodArr);
-        }else{
-            let filteredFoods= foodArr.filter((food)=>{
-                return food.category===selectedCategory
-            });
-            renderFoodCards(filteredFoods);
-        }
+        selectedCategory= btn.dataset.category;
+        filterAndRenderFoods(foodArr);
         
     })
 })
