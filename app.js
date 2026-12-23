@@ -234,10 +234,61 @@ const foodArr = [
     description: "Traditional Indian tea brewed with aromatic spices, milk, and tea leaves.",
   },
 
+  {
+    id: "018",
+    name: "Veg Thali",
+    category: "lunch",
+    mealTime:"lunch",
+    isVeg: true,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 129,
+    image: "./assets/images/Lunch/Veg-Thali.jpeg",
+    description: "A satisfying Indian meal with steamed rice, dal, seasonal vegetables, and flavourful sides.",
+  },
+  
+  {
+    id: "019",
+    name: "Fish Thali",
+    category: "lunch",
+    mealTime:"lunch",
+    isVeg: false,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 149,
+    image: "./assets/images/Lunch/Fish-Thali.png",
+    description: "A comforting fish thali with steamed rice, delicious fish curry, dal, and fresh sides. Perfect for a satisfying meal.",
+  },
 
+  {
+    id: "020",
+    name: "Veg Fried Rice",
+    category: "lunch",
+    mealTime:"lunch",
+    isVeg: true,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 99,
+    image: "./assets/images/Lunch/Veg-Fried-Rice.jpeg",
+    description: "A delicious serving of stir-fried rice tossed with fresh vegetables and aromatic spices.",
+  },
 
-
-
+  {
+    id: "021",
+    name: "Non-Veg Fried Rice",
+    category: "lunch",
+    mealTime:"lunch",
+    isVeg: false,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 169,
+    image: "./assets/images/Lunch/Chicken-Fried-rice.png",
+    description: "Delicious fried rice tossed with juicy chicken, fresh vegetables, and flavorful spices. A tasty and satisfying meal!",
+  },
 
 
 ];
