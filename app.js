@@ -14,7 +14,7 @@ const foodArr = [
   },
   {
     id: "002",
-    name: "Pizza",
+    name: "Loaded Cheese Pizza",
     category: "pizza",
     mealTime: "snacks",
     isVeg: true,
@@ -23,7 +23,7 @@ const foodArr = [
     available:true,
     price: 199,
     image: "./assets/images/Pizza/Loaded_Cheese_pizza.jpeg",
-    description: "Loaded Cheese Pizza",
+    description: "A delicious pizza generously topped with melted cheese for a rich and creamy flavour.",
   },
   {
     id: "003",
@@ -120,7 +120,68 @@ const foodArr = [
     image: "./assets/images/Burger/Veg_classic_Burger.jpeg",
     description: "A classic vegetarian burger with a crispy veggie patty, fresh lettuce, and signature sauce.",
     
-  }
+  },
+
+  {
+    id: "010",
+    name: "Margherita Pizza",
+    category: "pizza",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available:true,
+    price: 149,
+    image: "./assets/images/Pizza/Margherita_Pizza.jpeg",
+    description: "A classic pizza topped with rich tomato sauce, melted mozzarella, and fresh basil.",
+  },
+
+{
+    id: "011",
+    name: "Farmhouse Pizza",
+    category: "pizza",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available:true,
+    price: 219,
+    image: "./assets/images/Pizza/Farmhouse_Pizza.jpeg",
+    description: "A delicious pizza loaded with fresh onions, capsicum, tomatoes, and melted cheese.",
+},
+
+ {
+    id: "012",
+    name: "Corn & Cheese Pizza",
+    category: "pizza",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available:true,
+    price: 179,
+    image: "./assets/images/Pizza/Corn_&_Cheese_Pizza.jpeg",
+    description: "A tasty pizza topped with sweet corn, creamy cheese, and rich tomato sauce.",
+  },
+
+  {
+    id: "013",
+    name: "Paneer Tikka Pizza",
+    category: "pizza",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available:true,
+    price: 229,
+    image: "./assets/images/Pizza/Paneer_Tikka_Pizza.jpeg",
+    description: "A flavourful pizza topped with spiced paneer tikka, fresh vegetables, and melted cheese.",
+  },
+
+
+
+
+
 
 
 ];
