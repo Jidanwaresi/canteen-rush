@@ -290,6 +290,78 @@ const foodArr = [
     description: "Delicious fried rice tossed with juicy chicken, fresh vegetables, and flavorful spices. A tasty and satisfying meal!",
   },
 
+  {
+    id: "022",
+    name: "Chicken Biriyani",
+    category: "dinner",
+    mealTime:"dinner",
+    isVeg: false,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 129,
+    image: "./assets/images/Dinner/Chicken-Biriyani.png",
+    description: "Fragrant basmati rice layered with tender chicken and aromatic spices. A delicious and satisfying meal for biryani lovers.",
+  },
+
+ {
+    id: "023",
+    name: "Veg Biriyani",
+    category: "dinner",
+    mealTime:"dinner",
+    isVeg: true,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 99,
+    image: "./assets/images/Dinner/Veg-biriyani.png",
+    description: "Aromatic basmati rice cooked with fresh vegetables and traditional spices. Served with a rich flavour in every bite.",
+  },
+
+  {
+    id: "024",
+    name: "Egg Fried Rice",
+    category: "dinner",
+    mealTime:"dinner",
+    isVeg: false,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 89,
+    image: "./assets/images/Dinner/Egg-Fried-Rice.png",
+    description: "Flavourful rice stir-fried with scrambled eggs and fresh vegetables. A tasty meal seasoned with mild spices.",
+  },
+
+  {
+    id: "025",
+    name: "Paneer Fried Rice",
+    category: "dinner",
+    mealTime:"dinner",
+    isVeg: true,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 109,
+    image: "./assets/images/Dinner/Panner-Fried-Rice.png",
+    description: "Delicious fried rice tossed with soft paneer cubes and fresh vegetables. Lightly seasoned for a rich and satisfying taste.",
+  },
+
+  {
+    id: "026",
+    name: "Roti Sabzi",
+    category: "dinner",
+    mealTime:"dinner",
+    isVeg: true,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 69,
+    image: "./assets/images/Dinner/Roti_sabji.png",
+    description: "Soft, freshly made rotis served with delicious seasonal vegetable curry. A simple and wholesome Indian dinner.",
+  },
+
+
+
 
 ];
 
