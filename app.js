@@ -49,7 +49,7 @@ const foodArr = [
     available:true,
     price: 120,
     image: "./assets/images/Drinks/coldCoffe.jpeg",
-    description: "Chilled Creamy Cold Coffe",
+    description: "A chilled coffee blended with creamy milk and rich coffee flavour.",
   },
   {
     id: "005",
@@ -60,9 +60,9 @@ const foodArr = [
     variants:[],
     tags:[],
     available:true,
-    price: 50,
+    price: 49,
     image: "./assets/images/Drinks/Lemon_Mint.jpeg",
-    description: "Fresh Lemon Mint Cooler",
+    description: "A refreshing blend of fresh lemon, mint leaves, and chilled soda.",
   },
 
   {
@@ -176,6 +176,62 @@ const foodArr = [
     price: 229,
     image: "./assets/images/Pizza/Paneer_Tikka_Pizza.jpeg",
     description: "A flavourful pizza topped with spiced paneer tikka, fresh vegetables, and melted cheese.",
+  },
+
+  {
+    id: "014",
+    name: "Mango Shake",
+    category: "drinks",
+    mealTime:"snacks",
+    isVeg: true,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 99,
+    image: "./assets/images/Drinks/Mango-Shake.jpeg",
+    description: "A refreshing mango shake blended with creamy milk and ripe mangoes.",
+  },
+
+  {
+    id: "015",
+    name: "Oreo Shake",
+    category: "drinks",
+    mealTime:"snacks",
+    isVeg: true,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 119,
+    image: "./assets/images/Drinks/Oreo-Shake.jpeg",
+    description: "A rich and creamy chocolate cookie shake blended with chilled milk.",
+  },
+
+  {
+    id: "016",
+    name: "Fresh Lime Soda",
+    category: "drinks",
+    mealTime:"snacks",
+    isVeg: true,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 49,
+    image: "./assets/images/Drinks/Fresh-Lime-Soda.jpeg",
+    description: "A refreshing blend of fresh lemon, mint leaves, and chilled soda.",
+  },
+
+  {
+    id: "017",
+    name: "Masala Chai",
+    category: "drinks",
+    mealTime:"snacks",
+    isVeg: true,
+    variants:[],
+    tags:[],
+    available:true,
+    price: 30,
+    image: "./assets/images/Drinks/Masala_Chai.jpeg",
+    description: "Traditional Indian tea brewed with aromatic spices, milk, and tea leaves.",
   },
 
 
