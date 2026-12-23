@@ -1,16 +1,16 @@
 const foodArr = [
   {
     id: "001",
-    name: "Burger",
+    name: "Cheese Burger",
     category: "burger",
     mealTime: "snacks",
     isVeg: false,
     variants: [],
     tags:[],
     available: true,
-    price: 149,
+    price: 129,
     image: "./assets/images/Burger/Cheese_Burger.jpeg",
-    description: "Cheese Burger",
+    description: "A juicy burger with melted cheese, fresh vegetables, and creamy sauce.",
   },
   {
     id: "002",
@@ -64,6 +64,65 @@ const foodArr = [
     image: "./assets/images/Drinks/Lemon_Mint.jpeg",
     description: "Fresh Lemon Mint Cooler",
   },
+
+  {
+    id: "006",
+    name: "Aloo Tikki Burger",
+    category: "burger",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available: true,
+    price: 79,
+    image: "./assets/images/Burger/Aloo_Tikki_Burger.jpeg",
+    description: "A crispy spiced potato patty served in a soft bun with fresh vegetables and creamy sauce.",
+    
+  },
+  {
+    id: "007",
+    name: "Chicken Burger",
+    category: "burger",
+    mealTime: "snacks",
+    isVeg: false,
+    variants: [],
+    tags:[],
+    available: true,
+    price: 159,
+    image: "./assets/images/Burger/Chicken_Burger.jpeg",
+    description: "A flavourful chicken patty layered with fresh vegetables and signature sauce.",   
+  },
+
+  {
+    id: "008",
+    name: "Paneer Burger",
+    category: "burger",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available: true,
+    price: 129,
+    image: "./assets/images/Burger/Paneer_Burger.jpeg",
+    description: "A delicious paneer patty served with fresh vegetables and creamy sauce in a soft bun.",
+  },
+
+  {
+    id: "009",
+    name: "Veg Classic Burger",
+    category: "burger",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available: true,
+    price: 99,
+    image: "./assets/images/Burger/Veg_classic_Burger.jpeg",
+    description: "A classic vegetarian burger with a crispy veggie patty, fresh lettuce, and signature sauce.",
+    
+  }
+
+
 ];
 
 const foodGrid = document.querySelector("#foodGrid");
