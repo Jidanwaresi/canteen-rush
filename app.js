@@ -27,16 +27,16 @@ const foodArr = [
   },
   {
     id: "003",
-    name: "Sandwich",
+    name: "Grilled Cheese Sandwich",
     category: "snacks",
     mealTime:"snacks",
     isVeg: true,
     variants:[],
     tags:[],
     available:true,
-    price: 99,
+    price: 89,
     image: "./assets/images/Snacks/sandwich.jpeg",
-    description: "Grilled Cheese Sandwitch",
+    description: "A delicious sandwich filled with melted cheese and fresh vegetables. Grilled until golden and crispy for a satisfying snack.",
   },
   {
     id: "004",
@@ -359,6 +359,92 @@ const foodArr = [
     image: "./assets/images/Dinner/Roti_sabji.png",
     description: "Soft, freshly made rotis served with delicious seasonal vegetable curry. A simple and wholesome Indian dinner.",
   },
+
+  {
+    id: "028",
+    name: "Chicken Momo",
+    category: "snacks",
+    mealTime: "snacks",
+    isVeg: false,
+    variants: [],
+    tags:[],
+    available:true,
+    price: 99,
+    image: "./assets/images/Snacks/chicken_momo.png",
+    description: "Delicious steamed dumplings stuffed with juicy minced chicken and aromatic spices. Served with spicy dipping chutney.",
+  },
+
+  {
+    id: "029",
+    name: "Veg Momo",
+    category: "snacks",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available:true,
+    price: 59,
+    image: "./assets/images/Snacks/Veg_momo.png",
+    description: "Soft steamed dumplings filled with a flavourful mixture of fresh vegetables and spices. Served with spicy dipping chutney.",
+  },
+
+  {
+    id: "030",
+    name: "Veg Spring Roll",
+    category: "snacks",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available:true,
+    price: 59,
+    image: "./assets/images/Snacks/Veg_Spring_Roll.png",
+    description: "Crispy rolls filled with a delicious mixture of fresh vegetables and aromatic spices. Served hot with dipping sauce.",
+  },
+
+  {
+    id: "031",
+    name: "Paneer Roll",
+    category: "snacks",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available:true,
+    price: 89,
+    image: "./assets/images/Snacks/Paneer-Roll.jpeg",
+    description: "Soft flatbread filled with spicy paneer, crunchy onions, and fresh vegetables. A delicious and filling snack.",
+  },
+
+  {
+    id: "032",
+    name: "French Fries",
+    category: "snacks",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available:true,
+    price: 69,
+    image: "./assets/images/Snacks/French_Fries.png",
+    description: "Crispy golden potato fries seasoned with mild spices and salt. A perfect snack served hot and fresh.",
+  },
+
+  {
+    id: "033",
+    name: "Samosa",
+    category: "snacks",
+    mealTime: "snacks",
+    isVeg: true,
+    variants: [],
+    tags:[],
+    available:true,
+    price: 20,
+    image: "./assets/images/Snacks/Samosa.png",
+    description: "A crispy golden pastry filled with spiced potatoes and peas. A classic Indian snack served with flavourful chutney.",
+  }
+
+
 
 
 
