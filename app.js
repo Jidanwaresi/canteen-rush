@@ -17,7 +17,7 @@ const foodArr = [
     name: "Loaded Cheese Pizza",
     category: "pizza",
     mealTime: "snacks",
-    isVeg: true,
+    isVeg: false,
     variants: [],
     tags:[],
     available:true,
